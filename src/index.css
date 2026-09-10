@@ -1,0 +1,34 @@
+:root {
+  --ink: #2e2a35;
+  --ink-soft: #6b6375;
+  --parchment: #f4f0e6;
+  --parchment-deep: #e8e1d0;
+  --accent: #7a5cff;
+  --accent-soft: rgba(122, 92, 255, 0.15);
+  --card-back: #d8cfb8;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+h1,
+h2 {
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}

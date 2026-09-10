@@ -1,0 +1,116 @@
+// Map 2 — The Verdant Lowlands ("The Trade Run") — a.i./plan/map2-story.md,
+// a.i./plan/map2-side-story-1.md. Difficulty per level-blueprint.md §3's
+// "Early core" (L1-9) / "Mid escalation" (L10) bands.
+//
+// Bonus-level mechanic: randomly assigned — rolled for Map 2 as
+// **Spatial Memory (Constellation Recall)**.
+
+import type { Level } from '../types';
+import { cardLevel, sequenceLevel, constellationBonus } from './helpers';
+
+export const MAP2_LEVELS: Level[] = [
+  cardLevel(
+    2,
+    1,
+    [4, 4],
+    8,
+    0,
+    'distinct',
+    'map2-story.md opening',
+    "By the time of the river run I'd stopped thinking of the Alkyone as somewhere I served and started thinking of it as somewhere I lived.",
+  ),
+  cardLevel(
+    2,
+    2,
+    [4, 4],
+    8,
+    0,
+    'distinct',
+    'map2-story.md',
+    'Bronze ingots and worked ornaments, bound upriver to Skiron — a job simple enough that even Kadmos found nothing to complain about.',
+  ),
+  cardLevel(
+    2,
+    3,
+    [4, 4],
+    8,
+    0,
+    'similar',
+    'map2-story.md',
+    '"You look like a man who\'s never seen a tree that wasn\'t trying to kill him," Nikandra said, watching me flinch from a low branch for the third time that hour.',
+  ),
+  cardLevel(
+    2,
+    4,
+    [4, 4],
+    8,
+    0,
+    'similar',
+    'map2-story.md',
+    'Kadmos poled at the stern and said nothing to any of it. I noticed. I filed it away without understanding yet why it would matter.',
+  ),
+  sequenceLevel(
+    2,
+    5,
+    2,
+    'map2-story.md, the vanishing road',
+    "The path was simply gone by the second morning. Not overgrown — gone, as if the ground had reconsidered having a road on it at all.",
+  ),
+  cardLevel(
+    2,
+    6,
+    [4, 4],
+    8,
+    0,
+    'distinct',
+    'map2-story.md',
+    "I found it again by reading the land the way I'd once read tide and star — the road hadn't vanished, it had moved. Nikandra made the offering properly, and it held.",
+  ),
+  cardLevel(
+    2,
+    7,
+    [4, 4],
+    8,
+    0,
+    'distinct',
+    'map2-story.md',
+    "It was the cargo that didn't hold. A third of the bronze gone from a chest checked and rechecked, no sign of a break-in — only a very careful hand.",
+  ),
+  cardLevel(
+    2,
+    8,
+    [4, 4],
+    8,
+    0,
+    'similar',
+    'map2-story.md',
+    "Aristandros went cold and quiet. Nikandra didn't say Kadmos's name. She didn't need to — everyone aboard had already done the same arithmetic.",
+  ),
+  cardLevel(
+    2,
+    9,
+    [4, 4],
+    8,
+    0,
+    'similar',
+    'map2-story.md, approaching Skiron',
+    'We came into the market town with a third of our cargo gone and a silence aboard that felt heavier than the missing bronze ever had.',
+  ),
+  sequenceLevel(
+    2,
+    10,
+    3,
+    'map2-story.md §"Key Memory — The Village Square"',
+    "Kadmos named me in the square before anyone had accused him of anything. Nikandra produced the buyer's mark in his own hand, and he ran, and nobody chased him far.",
+    true,
+  ),
+  constellationBonus(
+    2,
+    [5, 5],
+    4,
+    2,
+    2,
+    'map2-side-story-1.md',
+    "Her hand found mine on the rail that night, before the barge, before Skiron. Neither of us said anything. Neither of us needed to.",
+  ),
+];

@@ -1,0 +1,887 @@
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100svh;
+  padding: 24px 16px 48px;
+  text-align: center;
+}
+
+.app-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+/* Reduced motion — hub-and-map-select-ui.md §6. A broad kill-switch on
+   transitions/animations rather than bespoke per-mechanic variants. */
+.app[data-reduced-motion] *,
+.app[data-reduced-motion] *::before,
+.app[data-reduced-motion] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+
+.settings-gear {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--ink-soft);
+}
+
+.settings-gear--corner {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-dialog {
+  text-align: left;
+}
+
+.settings-dialog h2 {
+  margin: 0 0 16px;
+}
+
+.settings-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0;
+}
+
+/* --- Title Screen --- */
+
+.title-screen {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, var(--parchment-deep) 0%, var(--parchment) 70%);
+}
+
+.title-scene h1 {
+  font-size: 40px;
+  letter-spacing: -0.5px;
+}
+
+.title-tagline {
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.restore-button {
+  padding: 14px 40px;
+  border-radius: 999px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+}
+
+/* --- Level-Select (Map Path) --- */
+
+.level-select {
+  padding-top: 8px;
+}
+
+.level-select-topbar {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink-soft);
+  padding: 0 8px 16px;
+  border-bottom: 1px solid var(--parchment-deep);
+}
+
+.path {
+  position: relative;
+  max-width: 360px;
+  margin: 32px auto 0;
+}
+
+.path::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: var(--parchment-deep);
+  transform: translateX(-50%);
+}
+
+.path-row {
+  position: relative;
+  display: flex;
+  margin-bottom: 28px;
+}
+
+.path-row--left {
+  justify-content: flex-start;
+}
+
+.path-row--right {
+  justify-content: flex-end;
+}
+
+.level-node {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-back);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.level-node--locked {
+  opacity: 0.5;
+}
+
+.level-node--current {
+  background: var(--parchment);
+  box-shadow: 0 0 0 4px var(--accent-soft), 0 0 0 2px var(--accent);
+  color: var(--accent);
+}
+
+.level-node--completed {
+  background: var(--accent);
+  color: white;
+}
+
+.level-node--key-memory {
+  width: 76px;
+  height: 76px;
+  border-radius: 20% 20% 50% 50% / 30% 30% 50% 50%;
+}
+
+.level-node--bonus {
+  width: 52px;
+  height: 52px;
+  font-size: 22px;
+}
+
+.level-node-stars {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* --- Gameplay Shell --- */
+
+.gameplay-shell {
+  padding-top: 4px;
+}
+
+.gameplay-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 4px 20px;
+}
+
+.leave-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.level-context {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.stage-header {
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+
+.confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 42, 53, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.confirm-dialog {
+  background: var(--parchment);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 320px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.confirm-actions button {
+  padding: 8px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.confirm-actions button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* --- Timer --- */
+
+.timer-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--parchment-deep);
+  overflow: hidden;
+  max-width: 480px;
+  margin: 0 auto 20px;
+}
+
+.timer-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 1s linear;
+}
+
+/* --- Card Flip & Match --- */
+
+.card-grid {
+  display: grid;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.card {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: none;
+  background: var(--card-back);
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.card--revealed,
+.card--matched {
+  background: var(--parchment-deep);
+}
+
+.card--matched {
+  opacity: 0.45;
+}
+
+.card:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.peek-note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.card--hint {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* --- Number Flip Sequence --- */
+
+.coin-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.coin {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-back);
+  font-size: 20px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.coin--revealed,
+.coin--locked {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.coin--cleared {
+  opacity: 0.35;
+}
+
+.coin:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+.coin-count-note {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.coin--hint {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* --- Knot Pattern (Pattern Memory) --- */
+
+.knot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.knot-symbol {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  border: none;
+  background: var(--card-back);
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.knot-symbol--lit {
+  background: var(--accent);
+  transform: scale(1.08);
+}
+
+.knot-symbol--hint {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* --- Constellation Recall (Spatial Memory) --- */
+
+.sky-grid {
+  display: grid;
+  gap: 8px;
+  max-width: 360px;
+  margin: 0 auto;
+  background: #2e2a35;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.sky-cell {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  background: #45404f;
+}
+
+.sky-cell--lit {
+  background: #fff8dc;
+  box-shadow: 0 0 8px 2px rgba(255, 248, 220, 0.8);
+}
+
+.sky-cell--locked {
+  background: var(--accent);
+}
+
+.sky-cell--guessed:not(.sky-cell--locked) {
+  background: #5c5568;
+}
+
+.sky-cell--hint {
+  box-shadow: 0 0 0 3px #fff8dc;
+}
+
+/* --- Code Recall (Drinking Cup Match) --- */
+
+.code-slots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.code-slot {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  border: 2px dashed var(--parchment-deep);
+  background: var(--parchment);
+  font-size: 22px;
+}
+
+.code-check-button {
+  padding: 8px 24px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  margin-bottom: 20px;
+}
+
+.code-check-button:disabled {
+  opacity: 0.4;
+}
+
+.code-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.code-cup {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--card-back);
+  font-size: 18px;
+}
+
+.code-cup--placed {
+  opacity: 0.3;
+}
+
+.code-cup--selected {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+/* --- Thread Recall / Split Attention shared track UI --- */
+
+.thread-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.thread-node {
+  aspect-ratio: 1;
+  border-radius: 10px;
+  border: none;
+  background: var(--card-back);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.thread-node--lit {
+  background: var(--accent);
+  color: white;
+}
+
+.thread-node--locked {
+  background: var(--parchment-deep);
+  color: var(--ink-soft);
+}
+
+.thread-node--hint {
+  box-shadow: 0 0 0 3px var(--accent);
+}
+
+.split-board {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.split-track {
+  transition: opacity 0.3s ease;
+}
+
+.split-track--dim {
+  opacity: 0.45;
+}
+
+.split-track-label {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.split-track-progress {
+  color: var(--ink-soft);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+/* --- Onboarding Tooltip --- */
+
+.tooltip-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(46, 42, 53, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 24px;
+  z-index: 10;
+}
+
+.tooltip-card {
+  background: var(--parchment);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 18px 20px;
+  max-width: 360px;
+  text-align: center;
+}
+
+.tooltip-card p {
+  font-style: italic;
+  margin: 0;
+}
+
+.tooltip-dismiss-hint {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+/* --- Hint Button --- */
+
+.hint-button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 14px;
+}
+
+.hint-button:disabled {
+  color: var(--ink-soft);
+  opacity: 0.6;
+}
+
+/* --- Soft-Fail Moment --- */
+
+.soft-fail {
+  margin-top: 60px;
+  color: var(--ink-soft);
+}
+
+.soft-fail p {
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.soft-fail button {
+  padding: 10px 24px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+}
+
+/* --- Results Screen --- */
+
+.results {
+  margin-top: 40px;
+}
+
+.stars {
+  font-size: 36px;
+  color: var(--accent);
+  letter-spacing: 4px;
+  margin: 12px 0;
+}
+
+.hint-text {
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+.story-fragment {
+  max-width: 420px;
+  margin: 24px auto 0;
+  padding: 16px 20px;
+  border-top: 1px solid var(--parchment-deep);
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.5;
+  opacity: 0;
+  animation: story-fragment-settle 0.8s ease 1s forwards;
+}
+
+@keyframes story-fragment-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.results-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.results-actions button {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+}
+
+.results-actions button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* --- Library of Urania Hub --- */
+
+.hub {
+  position: relative;
+  padding-top: 8px;
+}
+
+.hub h1 {
+  font-size: 28px;
+  margin-top: 8px;
+}
+
+.hub-subtitle {
+  color: var(--ink-soft);
+  font-style: italic;
+  margin-top: 6px;
+}
+
+.alcove-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 28px 0;
+}
+
+@media (max-width: 480px) {
+  .alcove-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.alcove {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--parchment-deep);
+  min-height: 96px;
+}
+
+.alcove--unlocked {
+  background: var(--accent-soft);
+}
+
+.alcove--locked {
+  opacity: 0.5;
+}
+
+.alcove-name {
+  font-weight: 600;
+}
+
+.alcove-hook {
+  font-size: 13px;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+
+.alcove-progress {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.epilogue-link {
+  display: block;
+  margin: 0 auto 24px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+}
+
+.bottom-nav {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--parchment-deep);
+}
+
+.bottom-nav-item {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 14px;
+  padding: 8px 0;
+}
+
+.bottom-nav-item--active {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+/* --- The Archive --- */
+
+.archive {
+  padding-top: 4px;
+}
+
+.archive-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 4px 16px;
+}
+
+.archive-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.archive-tab {
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--parchment-deep);
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.archive-tab--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+.archive-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.archive-progress-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: none;
+  background: var(--parchment-deep);
+  text-align: left;
+}
+
+.archive-progress-row:disabled {
+  opacity: 0.5;
+}
+
+.archive-progress-stats {
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.archive-story-group {
+  text-align: left;
+  margin-bottom: 24px;
+}
+
+.archive-story-group h2 {
+  font-size: 16px;
+  border-bottom: 1px solid var(--parchment-deep);
+  padding-bottom: 6px;
+}
+
+.archive-story-entry {
+  font-style: italic;
+  line-height: 1.5;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--parchment-deep);
+}
+
+.archive-story-entry--locked {
+  color: var(--ink-soft);
+  font-style: normal;
+  opacity: 0.6;
+}
+
+/* --- Epilogue --- */
+
+.epilogue {
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.epilogue-text {
+  font-style: italic;
+  line-height: 1.6;
+}
+
+.epilogue .restore-button {
+  margin-top: 12px;
+  align-self: center;
+}
