@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KnotPatternConfig, Level } from '../types';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
-import { KNOT_SYMBOLS } from '../content/icons';
+import { getKnotIcons } from '../content/mapArt';
 import {
   KNOT_BASE_COMPLETION_SCORE,
   KNOT_ROUND_VALUE,
@@ -48,6 +48,7 @@ export function KnotPatternBoard({ level, attemptKey, hintSignal, onComplete }: 
     [level],
   );
   const paceMs = REVEAL_PACE_MS[level.revealPace];
+  const symbols = useMemo(() => getKnotIcons(level.map).slice(0, level.paletteSize), [level]);
 
   useEffect(() => {
     setSequence(generateSequence(level.targetLength, level.paletteSize));
@@ -153,7 +154,7 @@ export function KnotPatternBoard({ level, attemptKey, hintSignal, onComplete }: 
         {phase === 'input' && ` — your turn (${playerInput.length}/${roundLength})`}
       </p>
       <div className="knot-grid">
-        {KNOT_SYMBOLS.slice(0, level.paletteSize).map((symbol, i) => (
+        {symbols.map((symbol, i) => (
           <button
             key={i}
             className={`knot-symbol ${litSymbol === i ? 'knot-symbol--lit' : ''} ${
@@ -161,9 +162,13 @@ export function KnotPatternBoard({ level, attemptKey, hintSignal, onComplete }: 
             }`}
             onClick={() => handleTap(i)}
             disabled={phase !== 'input'}
-            aria-label={`Symbol ${i + 1}`}
+            aria-label={symbol.label}
           >
-            {symbol}
+            {symbol.kind === 'image' ? (
+              <img src={symbol.src} alt="" className="knot-symbol-img" />
+            ) : (
+              symbol.glyph
+            )}
           </button>
         ))}
       </div>

@@ -3,12 +3,14 @@
 // victory screen. No hard "the end" wall — the Hub stays accessible after.
 
 import { useGameStore } from '../state/gameStore';
+import epilogueScene from '../assets/chrome/epilogue-scene.jpg';
 
 export function EpilogueScreen() {
   const goToHub = useGameStore((s) => s.goToHub);
 
   return (
     <div className="epilogue">
+      <img src={epilogueScene} alt="" className="epilogue-scene" />
       <p className="epilogue-text">
         Six charts, restored. Six voyages, remembered whole, or as whole as memory ever
         really lets anything be.

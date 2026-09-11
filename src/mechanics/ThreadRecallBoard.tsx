@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Level, ThreadRecallConfig } from '../types';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
+import { getThreadMotif } from '../content/mapArt';
 import {
   THREAD_BASE_COMPLETION_SCORE,
   THREAD_TIME_VALUE_PER_SECOND,
@@ -129,9 +130,12 @@ export function ThreadRecallBoard({ level, attemptKey, hintSignal, onComplete }:
     }
   }
 
+  const threadMotif = getThreadMotif(level.map);
+
   return (
     <div className="board">
       <TimerBar secondsLeft={secondsLeft} totalSeconds={level.parTimeSeconds} />
+      {threadMotif && <img src={threadMotif} alt="" className="thread-motif" />}
       <p className="stage-header">
         {phase === 'reveal'
           ? 'Watch the path in…'

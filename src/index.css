@@ -6,6 +6,7 @@
   --accent: #7a5cff;
   --accent-soft: rgba(122, 92, 255, 0.15);
   --card-back: #d8cfb8;
+  --content-w: 560px;
   color-scheme: light;
 }
 

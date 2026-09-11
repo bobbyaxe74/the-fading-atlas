@@ -1,6 +1,6 @@
 // Title Screen — a.i./plan/hub-and-map-select-ui.md §3.2.
-// Illustrated scene is a placeholder (real art direction is Stage 4 polish);
-// structure — logo, single "Restore" verb, no Community equivalent — is real.
+// Structure — logo, single "Restore" verb, no Community equivalent — matches
+// spec; the scorched-library illustration is real art (a.i./mid-journey/).
 // Leads into the Library Hub (§2's flow diagram), not straight into a map.
 
 import { useState } from 'react';

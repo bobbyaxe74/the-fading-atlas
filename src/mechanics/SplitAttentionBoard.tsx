@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Level, SplitAttentionConfig } from '../types';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
+import { getSplitTracks } from '../content/mapArt';
 import {
   SPLIT_BASE_COMPLETION_SCORE,
   SPLIT_BOTH_CLEAN_BONUS,
@@ -184,6 +185,8 @@ export function SplitAttentionBoard({ level, attemptKey, hintSignal, onComplete 
     else setFocus(next);
   }
 
+  const tracks = getSplitTracks(level.map);
+
   return (
     <div className="board split-board">
       <TimerBar secondsLeft={secondsLeft} totalSeconds={level.parTimeSeconds} />
@@ -194,7 +197,10 @@ export function SplitAttentionBoard({ level, attemptKey, hintSignal, onComplete 
       </p>
 
       <div className={`split-track ${focus === 'A' && intro === 'playing' ? 'split-track--focus' : 'split-track--dim'}`}>
-        <p className="split-track-label">Track A — The Route</p>
+        <p className="split-track-label">
+          {tracks && <img src={tracks.trackA} alt="" className="split-track-icon" />}
+          Track A — The Route
+        </p>
         <div className="thread-grid">
           {routeAssignment.map((value, slotIndex) => (
             <button
@@ -213,7 +219,10 @@ export function SplitAttentionBoard({ level, attemptKey, hintSignal, onComplete 
       </div>
 
       <div className={`split-track ${focus === 'B' && intro === 'playing' ? 'split-track--focus' : 'split-track--dim'}`}>
-        <p className="split-track-label">Track B — The Storm Rhythm</p>
+        <p className="split-track-label">
+          {tracks && <img src={tracks.trackB} alt="" className="split-track-icon" />}
+          Track B — The Storm Rhythm
+        </p>
         <div className="knot-grid">
           {TRACK_B_SYMBOLS.map((symbol, i) => (
             <button

@@ -6,6 +6,7 @@ import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
 import { useGameStore } from '../state/gameStore';
 import { OnboardingTooltip } from '../components/OnboardingTooltip';
+import { getMapCoinFace } from '../content/mapArt';
 import {
   SEQUENCE_BASE_COMPLETION_SCORE,
   SEQUENCE_TIME_VALUE_PER_SECOND,
@@ -187,6 +188,7 @@ export function SequenceBoard({ level, attemptKey, hintSignal, onComplete }: Pro
 
   const hudMessage =
     direction === null ? 'Flip a 0 or 9 to start a run.' : `Next needed: ${nextNeeded}`;
+  const coinFace = getMapCoinFace(level.map);
 
   return (
     <div className="board">
@@ -197,6 +199,7 @@ export function SequenceBoard({ level, attemptKey, hintSignal, onComplete }: Pro
           <button
             key={coin.id}
             className={`coin coin--${coin.state} ${hintCoinId === coin.id ? 'coin--hint' : ''}`}
+            style={coinFace ? { backgroundImage: `url(${coinFace})` } : undefined}
             data-coin-index={coin.id}
             onClick={() => handleClick(coin.id)}
             disabled={coin.state !== 'hidden' || phase !== 'playing'}

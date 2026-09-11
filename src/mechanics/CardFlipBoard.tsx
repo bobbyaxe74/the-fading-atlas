@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CardFlipConfig, Level } from '../types';
-import { CARD_ICONS } from '../content/icons';
+import { getCardIcons, type CardIcon } from '../content/mapArt';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
 import {
@@ -17,13 +17,13 @@ type CardState = 'hidden' | 'revealed' | 'matched';
 
 type CardInstance = {
   id: number;
-  icon: string;
+  icon: CardIcon;
   pairId: number;
   state: CardState;
 };
 
-function buildDeck(pairs: number, peeking: boolean): CardInstance[] {
-  const icons = CARD_ICONS.slice(0, pairs);
+function buildDeck(pairs: number, peeking: boolean, map: Level['map']): CardInstance[] {
+  const icons = getCardIcons(map).slice(0, pairs);
   const deck: CardInstance[] = [];
   const initialState: CardState = peeking ? 'revealed' : 'hidden';
   icons.forEach((icon, pairId) => {
@@ -46,7 +46,7 @@ type Props = {
 
 export function CardFlipBoard({ level, attemptKey, hintSignal, onComplete }: Props) {
   const hasPeek = level.peekSeconds > 0;
-  const [cards, setCards] = useState<CardInstance[]>(() => buildDeck(level.pairs, hasPeek));
+  const [cards, setCards] = useState<CardInstance[]>(() => buildDeck(level.pairs, hasPeek, level.map));
   const [flippedIds, setFlippedIds] = useState<number[]>([]);
   const [busy, setBusy] = useState(false);
   const [streakPosition, setStreakPosition] = useState(0);
@@ -60,7 +60,7 @@ export function CardFlipBoard({ level, attemptKey, hintSignal, onComplete }: Pro
   );
 
   useEffect(() => {
-    setCards(buildDeck(level.pairs, hasPeek));
+    setCards(buildDeck(level.pairs, hasPeek, level.map));
     setFlippedIds([]);
     setBusy(false);
     setStreakPosition(0);
@@ -167,17 +167,25 @@ export function CardFlipBoard({ level, attemptKey, hintSignal, onComplete }: Pro
         className="card-grid"
         style={{ gridTemplateColumns: `repeat(${level.grid[1]}, 1fr)` }}
       >
-        {cards.map((card) => (
-          <button
-            key={card.id}
-            className={`card card--${card.state} ${hintCardId === card.id ? 'card--hint' : ''}`}
-            onClick={() => handleClick(card.id)}
-            disabled={card.state !== 'hidden' || phase !== 'playing'}
-            aria-label={card.state === 'hidden' ? 'Hidden card' : card.icon}
-          >
-            {card.state === 'hidden' ? (hintCardId === card.id ? card.icon : '') : card.icon}
-          </button>
-        ))}
+        {cards.map((card) => {
+          const showFace = card.state !== 'hidden' || hintCardId === card.id;
+          return (
+            <button
+              key={card.id}
+              className={`card card--${card.state} ${hintCardId === card.id ? 'card--hint' : ''}`}
+              onClick={() => handleClick(card.id)}
+              disabled={card.state !== 'hidden' || phase !== 'playing'}
+              aria-label={card.state === 'hidden' ? 'Hidden card' : card.icon.label}
+            >
+              {showFace &&
+                (card.icon.kind === 'image' ? (
+                  <img src={card.icon.src} alt="" className="card-icon-img" />
+                ) : (
+                  card.icon.glyph
+                ))}
+            </button>
+          );
+        })}
       </div>
       {phase === 'peek' && <p className="peek-note">Memorize the board…</p>}
     </div>

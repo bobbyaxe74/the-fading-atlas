@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CodeRecallConfig, Level } from '../types';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
-import { CUP_SYMBOLS } from '../content/icons';
+import { getCupIcons } from '../content/mapArt';
 import {
   CODE_BASE_COMPLETION_SCORE,
   CODE_TIME_VALUE_PER_SECOND,
@@ -43,6 +43,7 @@ export function CodeRecallBoard({ level, attemptKey, hintSignal, onComplete }: P
 
   const maxScore = useMemo(() => codeRecallMaxScore(level.parTimeSeconds), [level]);
   const runningScore = codeRecallRunningScore(bestCorrect, level.slots);
+  const cups = useMemo(() => getCupIcons(level.map).slice(0, level.paletteColors), [level]);
 
   useEffect(() => {
     setHiddenRow(generateHiddenRow(level.slots, level.paletteColors));
@@ -126,9 +127,14 @@ export function CodeRecallBoard({ level, attemptKey, hintSignal, onComplete }: P
             className="code-slot"
             onClick={() => placeInSlot(i)}
             disabled={phase !== 'playing'}
-            aria-label={color === null ? `Empty slot ${i + 1}` : `Slot ${i + 1}: cup ${color + 1}`}
+            aria-label={color === null ? `Empty slot ${i + 1}` : `Slot ${i + 1}: ${cups[color].label}`}
           >
-            {color !== null ? CUP_SYMBOLS[color] : ''}
+            {color !== null &&
+              (cups[color].kind === 'image' ? (
+                <img src={cups[color].src} alt="" className="code-cup-img" />
+              ) : (
+                cups[color].glyph
+              ))}
           </button>
         ))}
       </div>
@@ -142,7 +148,7 @@ export function CodeRecallBoard({ level, attemptKey, hintSignal, onComplete }: P
       </button>
 
       <div className="code-palette">
-        {Array.from({ length: level.paletteColors }, (_, color) => (
+        {cups.map((cup, color) => (
           <button
             key={color}
             className={`code-cup ${placedColors.has(color) ? 'code-cup--placed' : ''} ${
@@ -150,9 +156,9 @@ export function CodeRecallBoard({ level, attemptKey, hintSignal, onComplete }: P
             }`}
             onClick={() => !placedColors.has(color) && setSelected((s) => (s === color ? null : color))}
             disabled={phase !== 'playing' || placedColors.has(color)}
-            aria-label={`Cup ${color + 1}`}
+            aria-label={cup.label}
           >
-            {CUP_SYMBOLS[color]}
+            {cup.kind === 'image' ? <img src={cup.src} alt="" className="code-cup-img" /> : cup.glyph}
           </button>
         ))}
       </div>

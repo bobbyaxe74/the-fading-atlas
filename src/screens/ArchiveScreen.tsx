@@ -7,6 +7,7 @@ import { useState } from 'react';
 import { getMapLevels } from '../content/allLevels';
 import { MAPS } from '../content/mapMeta';
 import { isMapUnlocked, useGameStore } from '../state/gameStore';
+import characterSketches from '../assets/chrome/character-sketches.jpg';
 
 export function ArchiveScreen() {
   const [tab, setTab] = useState<'progress' | 'story'>('progress');
@@ -67,6 +68,7 @@ export function ArchiveScreen() {
 
       {tab === 'story' && (
         <div className="archive-story-list">
+          <img src={characterSketches} alt="Sketches of the Alkyone's crew" className="archive-story-banner" />
           {MAPS.filter((mapInfo) => isMapUnlocked(levelProgress, mapInfo.number)).map((mapInfo) => (
             <div key={mapInfo.number} className="archive-story-group">
               <h2>{mapInfo.name}</h2>

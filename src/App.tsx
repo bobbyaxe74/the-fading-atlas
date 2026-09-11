@@ -6,6 +6,7 @@ import { LevelSelectScreen } from './screens/LevelSelectScreen';
 import { GameplayShell } from './screens/GameplayShell';
 import { ArchiveScreen } from './screens/ArchiveScreen';
 import { EpilogueScreen } from './screens/EpilogueScreen';
+import loadingEmblem from './assets/chrome/loading-emblem.jpg';
 import './App.css';
 
 function useHasHydrated() {
@@ -20,7 +21,12 @@ function App() {
   const reducedMotion = useGameStore((s) => s.settings.reducedMotion);
 
   if (!hydrated) {
-    return <div className="app-loading">Restoring…</div>;
+    return (
+      <div className="app-loading">
+        <img src={loadingEmblem} alt="" className="loading-emblem" />
+        <p>Restoring…</p>
+      </div>
+    );
   }
 
   return (

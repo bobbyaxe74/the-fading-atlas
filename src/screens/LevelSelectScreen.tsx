@@ -5,8 +5,10 @@
 import { useState } from 'react';
 import { getMapLevels } from '../content/allLevels';
 import { MAPS } from '../content/mapMeta';
+import { getMapAtmosphere } from '../content/mapArt';
 import { isLevelUnlockedInMap, useGameStore } from '../state/gameStore';
 import { SettingsModal } from '../components/SettingsModal';
+import bonusScroll from '../assets/chrome/bonus-scroll.jpg';
 
 export function LevelSelectScreen() {
   const map = useGameStore((s) => s.currentMapNumber);
@@ -20,9 +22,19 @@ export function LevelSelectScreen() {
   const mapInfo = MAPS.find((m) => m.number === map)!;
   const clearedCount = levels.filter((l) => (levelProgress[l.id]?.bestStars ?? 0) >= 1).length;
   const restorationPct = Math.round((clearedCount / levels.length) * 100);
+  const atmosphere = getMapAtmosphere(map);
 
   return (
-    <div className="level-select">
+    <div
+      className="level-select"
+      style={
+        atmosphere
+          ? {
+              backgroundImage: `linear-gradient(rgba(237, 226, 201, 0.82), rgba(237, 226, 201, 0.96) 340px), url(${atmosphere})`,
+            }
+          : undefined
+      }
+    >
       <div className="level-select-topbar">
         <div className="topbar-left">
           <button className="settings-gear" onClick={() => setSettingsOpen(true)} aria-label="Settings">
@@ -67,7 +79,9 @@ export function LevelSelectScreen() {
                 onClick={() => unlocked && startLevel(level.id)}
                 aria-label={`${label}${completed ? `, ${stars} of 3 stars` : unlocked ? ', playable' : ', locked'}`}
               >
-                <span className="level-node-index">{isBonus ? '📜' : label}</span>
+                <span className="level-node-index">
+                  {isBonus ? <img src={bonusScroll} alt="" className="level-node-icon" /> : label}
+                </span>
                 {completed && (
                   <span className="level-node-stars">
                     {'★'.repeat(stars)}

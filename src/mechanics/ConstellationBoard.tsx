@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ConstellationConfig, Level } from '../types';
 import { useCountdown } from '../hooks/useCountdown';
 import { TimerBar } from '../components/TimerBar';
+import { getConstellationSky } from '../content/mapArt';
 import {
   CONSTELLATION_BASE_COMPLETION_SCORE,
   CONSTELLATION_TIME_VALUE_PER_SECOND,
@@ -51,6 +52,7 @@ export function ConstellationBoard({ level, attemptKey, hintSignal, onComplete }
     () => constellationMaxScore(level.constellations, level.parTimeSeconds),
     [level],
   );
+  const sky = getConstellationSky(level.map);
 
   useEffect(() => {
     setConstellations(generateConstellations(level.constellations, gridSize, level.starsPerConstellation));
@@ -149,7 +151,10 @@ export function ConstellationBoard({ level, attemptKey, hintSignal, onComplete }
       </p>
       <div
         className="sky-grid"
-        style={{ gridTemplateColumns: `repeat(${level.grid[1]}, 1fr)` }}
+        style={{
+          gridTemplateColumns: `repeat(${level.grid[1]}, 1fr)`,
+          ...(sky ? { backgroundImage: `url(${sky})` } : undefined),
+        }}
       >
         {Array.from({ length: gridSize }, (_, i) => (
           <button

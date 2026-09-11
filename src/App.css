@@ -1,18 +1,44 @@
 .app {
-  max-width: 720px;
-  margin: 0 auto;
   min-height: 100svh;
-  padding: 24px 16px 48px;
   text-align: center;
 }
 
+/* Screen hero backgrounds (title/hub/level-select) use the full .app width
+   above; text-heavy and topbar content below gets its own comfortable
+   reading/interaction cap (--content-w) so it doesn't stretch edge-to-edge
+   on a laptop or desktop screen. */
+
 .app-loading {
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 16px;
   min-height: 100svh;
   color: var(--ink-soft);
   font-style: italic;
+}
+
+.loading-emblem {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  animation: loading-emblem-spin 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading-emblem {
+    animation: none;
+  }
+}
+
+@keyframes loading-emblem-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* Reduced motion — hub-and-map-select-ui.md §6. A broad kill-switch on
@@ -46,6 +72,11 @@
 
 .settings-dialog {
   text-align: left;
+  padding: 44px;
+  max-width: 360px;
+  background:
+    radial-gradient(ellipse at center, rgba(237, 226, 201, 0.96) 38%, rgba(237, 226, 201, 0.55) 100%),
+    url('./assets/chrome/settings-frame.jpg') center / cover;
 }
 
 .settings-dialog h2 {
@@ -72,18 +103,23 @@
   gap: 32px;
   padding: 24px;
   text-align: center;
-  background: radial-gradient(ellipse at center, var(--parchment-deep) 0%, var(--parchment) 70%);
+  background:
+    linear-gradient(rgba(18, 14, 8, 0.45), rgba(18, 14, 8, 0.78)),
+    url('./assets/chrome/title-scene.jpg') center / cover;
 }
 
 .title-scene h1 {
   font-size: 40px;
   letter-spacing: -0.5px;
+  color: #f3e9d2;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
 .title-tagline {
-  color: var(--ink-soft);
+  color: #d8c9a3;
   font-style: italic;
   margin-top: 8px;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
 }
 
 .restore-button {
@@ -99,13 +135,19 @@
 /* --- Level-Select (Map Path) --- */
 
 .level-select {
-  padding-top: 8px;
+  padding: 24px 16px 48px;
+  min-height: 100svh;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
 }
 
 .level-select-topbar {
   display: flex;
   justify-content: space-between;
   color: var(--ink-soft);
+  max-width: var(--content-w);
+  margin-inline: auto;
   padding: 0 8px 16px;
   border-bottom: 1px solid var(--parchment-deep);
 }
@@ -178,12 +220,21 @@
   width: 76px;
   height: 76px;
   border-radius: 20% 20% 50% 50% / 30% 30% 50% 50%;
+  background: var(--accent) url('./assets/chrome/key-memory-seal.jpg') center / cover;
+  color: #f3e9d2;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .level-node--bonus {
   width: 52px;
   height: 52px;
   font-size: 22px;
+}
+
+.level-node-icon {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
 }
 
 .level-node-stars {
@@ -194,7 +245,9 @@
 /* --- Gameplay Shell --- */
 
 .gameplay-shell {
-  padding-top: 4px;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding: 4px 16px 48px;
 }
 
 .gameplay-topbar {
@@ -289,11 +342,13 @@
   aspect-ratio: 1;
   border-radius: 10px;
   border: none;
-  background: var(--card-back);
+  background: var(--card-back) url('./assets/chrome/card-back.jpg') center / cover;
   font-size: 28px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+  padding: 0;
   transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
@@ -308,6 +363,12 @@
 
 .card:not(:disabled):hover {
   transform: translateY(-2px);
+}
+
+.card-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .peek-note {
@@ -334,9 +395,13 @@
   aspect-ratio: 1;
   border-radius: 50%;
   border: none;
-  background: var(--card-back);
+  background-color: var(--card-back);
+  background-size: cover;
+  background-position: center;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -345,7 +410,7 @@
 
 .coin--revealed,
 .coin--locked {
-  background: var(--accent-soft);
+  background-color: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -386,12 +451,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease, transform 0.1s ease;
+  overflow: hidden;
+  padding: 0;
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.knot-symbol-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .knot-symbol--lit {
-  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent);
   transform: scale(1.08);
+}
+
+.knot-symbol--lit:not(:has(.knot-symbol-img)) {
+  background: var(--accent);
 }
 
 .knot-symbol--hint {
@@ -405,7 +482,9 @@
   gap: 8px;
   max-width: 360px;
   margin: 0 auto;
-  background: #2e2a35;
+  background-color: #2e2a35;
+  background-size: cover;
+  background-position: center;
   padding: 16px;
   border-radius: 12px;
 }
@@ -450,6 +529,8 @@
   border: 2px dashed var(--parchment-deep);
   background: var(--parchment);
   font-size: 22px;
+  overflow: hidden;
+  padding: 0;
 }
 
 .code-check-button {
@@ -481,6 +562,14 @@
   border: none;
   background: var(--card-back);
   font-size: 18px;
+  overflow: hidden;
+  padding: 0;
+}
+
+.code-cup-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .code-cup--placed {
@@ -492,6 +581,14 @@
 }
 
 /* --- Thread Recall / Split Attention shared track UI --- */
+
+.thread-motif {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
 
 .thread-grid {
   display: grid;
@@ -539,9 +636,20 @@
 }
 
 .split-track-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   color: var(--ink-soft);
   font-size: 13px;
   margin-bottom: 10px;
+}
+
+.split-track-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .split-track-progress {
@@ -687,7 +795,11 @@
 
 .hub {
   position: relative;
-  padding-top: 8px;
+  min-height: 100svh;
+  padding: 24px 16px 48px;
+  background:
+    linear-gradient(rgba(237, 226, 201, 0.55), var(--parchment) 420px),
+    url('./assets/chrome/hub-scene.jpg') top center / cover no-repeat;
 }
 
 .hub h1 {
@@ -705,12 +817,19 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin: 28px 0;
+  max-width: 760px;
+  margin: 28px auto;
 }
 
 @media (max-width: 480px) {
   .alcove-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 860px) {
+  .alcove-grid {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
@@ -728,7 +847,8 @@
 }
 
 .alcove--unlocked {
-  background: var(--accent-soft);
+  background: linear-gradient(rgba(244, 240, 230, 0.92), rgba(244, 240, 230, 0.92)), var(--accent-soft);
+  box-shadow: 0 2px 10px rgba(43, 35, 24, 0.1);
 }
 
 .alcove--locked {
@@ -765,6 +885,8 @@
   display: flex;
   justify-content: center;
   gap: 24px;
+  max-width: var(--content-w);
+  margin-inline: auto;
   padding-top: 16px;
   border-top: 1px solid var(--parchment-deep);
 }
@@ -785,7 +907,9 @@
 /* --- The Archive --- */
 
 .archive {
-  padding-top: 4px;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding: 4px 16px 48px;
 }
 
 .archive-topbar {
@@ -841,6 +965,12 @@
   font-size: 13px;
 }
 
+.archive-story-banner {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
 .archive-story-group {
   text-align: left;
   margin-bottom: 24px;
@@ -870,10 +1000,16 @@
 .epilogue {
   max-width: 480px;
   margin: 0 auto;
-  padding-top: 48px;
+  padding: 24px 16px 48px;
   display: flex;
   flex-direction: column;
   gap: 20px;
+}
+
+.epilogue-scene {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(43, 35, 24, 0.25);
 }
 
 .epilogue-text {

@@ -107,7 +107,7 @@ export const MAP3_LEVELS: Level[] = [
   codeRecallBonus(
     3,
     4,
-    7,
+    6,
     'map3-side-story-1.md',
     '"The one you lost — the mountain didn\'t get to keep him. You three did," the old goatherd woman said. "That\'s worth carrying down, even without a body to burn."',
   ),
