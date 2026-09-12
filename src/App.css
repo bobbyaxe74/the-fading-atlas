@@ -262,7 +262,7 @@
 .level-node--key-memory {
   width: 80px;
   height: 80px;
-  border-radius: 20% 20% 50% 50% / 30% 30% 50% 50%;
+  border-radius: 50%;
   background: linear-gradient(145deg, #9c85ff, var(--accent) 55%, #5a3fd9);
   color: #f3e9d2;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
