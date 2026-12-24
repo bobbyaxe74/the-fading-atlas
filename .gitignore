@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Research, story drafts and source art: stays on this machine
+/a.i./
