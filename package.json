@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "check:charts": "node scripts/check.ts"
+    "check:charts": "node scripts/check.ts",
+    "deploy": "sh scripts/deploy.sh"
   },
   "dependencies": {
     "@fontsource/alegreya-sans": "^5.3.1",
